@@ -1,0 +1,205 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    color: #1e293b;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Bütçe Alanı Stilleri */
+.budget-section {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.budget-section label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.budget-row {
+    display: flex;
+    gap: 8px;
+}
+
+.budget-row input {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.budget-row button {
+    width: 100px;
+    margin-top: 0;
+    background-color: #10b981;
+    font-size: 14px;
+    padding: 10px;
+}
+
+.budget-row button:hover {
+    background-color: #059669;
+}
+
+/* Özet Kartları Yan Yana */
+.summary-cards {
+    display: flex;
+    gap: 10px;
+}
+
+.card {
+    flex: 1;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.blue-card {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.green-card {
+    background: linear-gradient(135deg, #10b981, #047857);
+}
+
+.card h3 {
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+    opacity: 0.9;
+    margin-bottom: 4px;
+}
+
+.card p {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff; /* Bakiyeler net beyaz ve okunaklı */
+    margin: 0;
+}
+
+/* Form Alanı */
+#form-section {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+#form-section h2 {
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 3px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 11px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 4px;
+}
+
+button:hover {
+    background-color: #2563eb;
+}
+
+/* Liste Alanı */
+#list-section h2 {
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+#expense-list {
+    list-style-type: none;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.expense-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}

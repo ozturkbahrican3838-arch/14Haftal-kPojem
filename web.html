@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cebimde Kalan - Harcama Takip</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- ÜST KISIM -->
+        <header>
+            <h1>Cebimde Kalan</h1>
+            <p>Günlük Harcama Takip Sistemi</p>
+            
+            <!-- Bütçe Belirleme Alanı -->
+            <div class="budget-section">
+                <label for="initial-budget">Toplam Bütçeni Belirle</label>
+                <div class="budget-row">
+                    <input type="number" id="initial-budget" placeholder="Örn: 5000">
+                    <button id="set-budget-btn">Kaydet</button>
+                </div>
+            </div>
+
+            <!-- Özet Kartları Yan Yana -->
+            <div class="summary-cards">
+                <!-- Toplam Harcama Kartı -->
+                <div id="summary-card" class="card blue-card">
+                    <h3>Toplam Harcama</h3>
+                    <p id="total-amount">0 TL</p>
+                </div>
+
+                <!-- Cebimde Kalan Kartı -->
+                <div id="remaining-card" class="card green-card">
+                    <h3>Cebimde Kalan</h3>
+                    <p id="remaining-amount">0 TL</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- FORM ALANI -->
+            <section id="form-section">
+                <h2>Yeni Harcama Ekle</h2>
+                
+                <div class="input-group">
+                    <label for="expense-name">Harcama Adı</label>
+                    <input type="text" id="expense-name" placeholder="Örn: Kahve, Fotokopi">
+                </div>
+
+                <div class="input-group">
+                    <label for="expense-amount">Tutar (TL)</label>
+                    <input type="number" id="expense-amount" placeholder="Örn: 50">
+                </div>
+
+                <button id="add-button">Harcamayı Ekle</button>
+            </section>
+
+            <!-- LİSTE ALANI -->
+            <section id="list-section">
+                <h2>Son Harcamalarım</h2>
+                
+                <ul id="expense-list">
+                    <!-- JavaScript buraya dinamik eleman ekleyecek -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="web.js"></script>
+</body>
+</html>
