@@ -115,7 +115,7 @@ header p {
 .card p {
     font-size: 20px;
     font-weight: 700;
-    color: #ffffff; /* Bakiyeler net beyaz ve okunaklı */
+    color: #ffffff;
     margin: 0;
 }
 
@@ -179,10 +179,14 @@ button:hover {
     background-color: #2563eb;
 }
 
-/* Liste Alanı */
+/* Liste ve Arama Alanı */
 #list-section h2 {
     font-size: 15px;
     color: #334155;
+    margin-bottom: 10px;
+}
+
+.search-box {
     margin-bottom: 10px;
 }
 
