@@ -9,58 +9,95 @@
 <body>
 
     <div class="app-container">
-        <!-- ÜST KISIM -->
-        <header>
-            <h1>Cebimde Kalan</h1>
-            <p>Günlük Harcama Takip Sistemi</p>
+        
+        <header class="top-header">
+            <div class="brand-area">
+                <h1>Cebimde Kalan</h1>
+                <p>Günlük Harcama &amp; Takip Sistemi</p>
+            </div>
+
             
-            <!-- Bütçe Belirleme Alanı -->
             <div class="budget-section">
                 <label for="initial-budget">Toplam Bütçeni Belirle</label>
                 <div class="budget-row">
                     <input type="number" id="initial-budget" placeholder="Örn: 5000">
-                    <button id="set-budget-btn">Kaydet</button>
-                </div>
-            </div>
-
-            <!-- Özet Kartları Yan Yana -->
-            <div class="summary-cards">
-                <!-- Toplam Harcama Kartı -->
-                <div id="summary-card" class="card blue-card">
-                    <h3>Toplam Harcama</h3>
-                    <p id="total-amount">0 TL</p>
-                </div>
-
-                <!-- Cebimde Kalan Kartı -->
-                <div id="remaining-card" class="card green-card">
-                    <h3>Cebimde Kalan</h3>
-                    <p id="remaining-amount">0 TL</p>
+                    <button type="button" id="set-budget-btn">Kaydet</button>
                 </div>
             </div>
         </header>
 
-        <main>
-            <!-- FORM ALANI -->
-            <section id="form-section">
+        
+        <section class="summary-cards">
+            <div id="budget-card" class="card indigo-card">
+                <h3>Toplam Bütçe</h3>
+                <p id="budget-amount">0 TL</p>
+            </div>
+
+            <div id="summary-card" class="card blue-card">
+                <h3>Toplam Harcama</h3>
+                <p id="total-amount">0 TL</p>
+            </div>
+
+            <div id="remaining-card" class="card green-card">
+                <h3>Cebimde Kalan</h3>
+                <p id="remaining-amount">0 TL</p>
+            </div>
+        </section>
+
+        
+        <main class="main-grid">
+            
+            <section id="form-section" class="panel">
                 <h2>Yeni Harcama Ekle</h2>
-                
+
                 <div class="input-group">
                     <label for="expense-name">Harcama Adı</label>
-                    <input type="text" id="expense-name" placeholder="Örn: Kahve, Fotokopi">
+                    <input type="text" id="expense-name" placeholder="Örn: Kazak, Akşam Yemeği">
+                </div>
+
+                <div class="input-group">
+                    <label for="expense-category">Kategori</label>
+                    <select id="expense-category">
+                        <option value="Online alışveriş">Online alışveriş</option>
+                        <option value="Giyim">Giyim</option>
+                        <option value="Kozmetik">Kozmetik</option>
+                        <option value="Yemek">Yemek</option>
+                        <option value="Teknolojik">Teknolojik</option>
+                        <option value="Faturalar">Faturalar</option>
+                    </select>
                 </div>
 
                 <div class="input-group">
                     <label for="expense-amount">Tutar (TL)</label>
-                    <input type="number" id="expense-amount" placeholder="Örn: 50">
+                    <input type="number" id="expense-amount" placeholder="Örn: 250">
                 </div>
 
-                <button id="add-button">Harcamayı Ekle</button>
+                <button type="button" id="add-button">Harcamayı Ekle</button>
             </section>
 
-            <!-- LİSTE ALANI -->
-            <section id="list-section">
-                <h2>Son Harcamalarım</h2>
-                
+            
+            <section id="list-section" class="panel">
+                <div class="list-header">
+                    <h2>Harcamalarım</h2>
+                    <span id="visible-count" class="count-badge">0 kayıt</span>
+                </div>
+
+                <!-- Arama Çubuğu -->
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Harcama veya kategori ara...">
+                </div>
+
+                <!-- Kategori Filtre Butonları -->
+                <div id="category-filters" class="category-filters">
+                    <button type="button" class="filter-btn active" data-category="Tümü">Tümü</button>
+                    <button type="button" class="filter-btn" data-category="Online alışveriş">Online alışveriş</button>
+                    <button type="button" class="filter-btn" data-category="Giyim">Giyim</button>
+                    <button type="button" class="filter-btn" data-category="Kozmetik">Kozmetik</button>
+                    <button type="button" class="filter-btn" data-category="Yemek">Yemek</button>
+                    <button type="button" class="filter-btn" data-category="Teknolojik">Teknolojik</button>
+                    <button type="button" class="filter-btn" data-category="Faturalar">Faturalar</button>
+                </div>
+
                 <ul id="expense-list">
                     <!-- JavaScript buraya dinamik eleman ekleyecek -->
                 </ul>
