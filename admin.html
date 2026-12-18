@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Paneli</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="wrap">
+    <aside class="menu">
+      <h2>Admin</h2>
+      <a href="#ozet">Özet</a>
+      <a href="#form-alani">Ekle / Güncelle</a>
+      <a href="#tablo-alani">Kayıtlar</a>
+      <a href="web.html" class="geri">Ana Siteye Dön</a>
+    </aside>
+
+    <main class="icerik">
+      <section id="ozet">
+        <h1>Yönetim Paneli</h1>
+        <div class="kartlar">
+          <div class="kart"><span>Toplam Kayıt</span><strong id="top-kayit">0</strong></div>
+          <div class="kart"><span>Toplam Tutar</span><strong id="top-tutar">0 TL</strong></div>
+        </div>
+        <h3>Son Eklenenler</h3>
+        <ul id="son-liste"></ul>
+      </section>
+
+      <section id="form-alani">
+        <h2 id="form-baslik">Yeni Kayıt Ekle</h2>
+        <form id="kayit-form">
+          <input type="hidden" id="duzenle-id">
+          <input type="text" id="ad" placeholder="Harcama adı *" required>
+          <select id="kategori" required>
+            <option value="">Kategori seç *</option>
+            <option value="Yemek">Yemek</option>
+            <option value="Ulaşım">Ulaşım</option>
+            <option value="Giyim">Giyim</option>
+            <option value="Faturalar">Faturalar</option>
+            <option value="Genel">Genel</option>
+          </select>
+          <input type="number" id="tutar" placeholder="Tutar (TL) *" min="1" required>
+          <input type="date" id="tarih" required>
+          <select id="odeme" required>
+            <option value="Nakit">Nakit</option>
+            <option value="Kart">Kart</option>
+          </select>
+          <input type="text" id="not" placeholder="Not">
+          <button type="submit" id="kaydet-btn">Kaydet</button>
+          <button type="button" id="iptal-btn" hidden>İptal</button>
+        </form>
+      </section>
+
+      <section id="tablo-alani">
+        <input type="text" id="ara" placeholder="Tabloda ara...">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Ad</th><th>Kategori</th><th>Tutar</th><th>Tarih</th><th>Ödeme</th><th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="tablo-govde"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>
