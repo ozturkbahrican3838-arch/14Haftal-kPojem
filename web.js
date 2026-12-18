@@ -1,167 +1,173 @@
-// 1. HTML içindeki elemanları seçiyoruz
-const addButton = document.getElementById('add-button');
-const expenseNameInput = document.getElementById('expense-name');
-const expenseCategorySelect = document.getElementById('expense-category');
-const expenseAmountInput = document.getElementById('expense-amount');
-const expenseList = document.getElementById('expense-list');
-const totalAmountDisplay = document.getElementById('total-amount');
-const budgetAmountDisplay = document.getElementById('budget-amount');
-const searchInput = document.getElementById('search-input');
-const visibleCountDisplay = document.getElementById('visible-count');
-const filterButtons = document.querySelectorAll('.filter-btn');
+const EXPENSE_KEY = 'cebimde_kalan_expenses';
+const BUDGET_KEY = 'cebimde_kalan_budget';
 
-// Bütçe elemanları
-const initialBudgetInput = document.getElementById('initial-budget');
-const setBudgetBtn = document.getElementById('set-budget-btn');
-const remainingAmountDisplay = document.getElementById('remaining-amount');
+const budgetInput =
+  document.getElementById('initial-budget') ||
+  document.getElementById('budget-input') ||
+  document.querySelector('input[placeholder*="5000"]');
 
-// Hafızada tutacağımız değişkenler
-let toplamHarcama = 0;
-let toplamButce = 0;
-let seciliKategori = 'Tümü';
+const setBudgetBtn =
+  document.getElementById('set-budget-btn') ||
+  document.getElementById('save-budget-btn') ||
+  Array.from(document.querySelectorAll('button')).find(b => b.textContent.trim() === 'Kaydet');
 
-// Kategoriye göre rozet sınıfı döndürür
-function getCategoryBadgeClass(category) {
-    const map = {
-        'Online alışveriş': 'tag-online',
-        'Giyim': 'tag-giyim',
-        'Kozmetik': 'tag-kozmetik',
-        'Yemek': 'tag-yemek',
-        'Teknolojik': 'tag-teknolojik',
-        'Faturalar': 'tag-faturalar'
-    };
-    return map[category] || '';
+const nameInput =
+  document.getElementById('expense-name') ||
+  document.querySelector('input[placeholder*="Kazak"]');
+
+const categorySelect =
+  document.getElementById('expense-category') ||
+  document.querySelector('#form-section select') ||
+  document.querySelector('select');
+
+const amountInput =
+  document.getElementById('expense-amount') ||
+  document.querySelector('input[placeholder*="250"]');
+
+const addBtn =
+  document.getElementById('add-button') ||
+  Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Harcamayı Ekle'));
+
+const searchInput =
+  document.getElementById('search-input') ||
+  document.querySelector('input[placeholder*="ara"]');
+
+const listEl =
+  document.getElementById('expense-list') ||
+  document.querySelector('#list-section ul');
+
+const countEl = document.getElementById('expense-count');
+const totalBudgetEl = document.getElementById('total-budget') || document.getElementById('budget-amount');
+const totalExpenseEl = document.getElementById('total-amount');
+const remainingEl = document.getElementById('remaining-amount');
+
+let aktifKategori = 'Tümü';
+
+const okuHarcama = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(EXPENSE_KEY));
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+};
+
+const yazHarcama = (liste) => {
+  localStorage.setItem(EXPENSE_KEY, JSON.stringify(liste));
+};
+
+const okuButce = () => Number(localStorage.getItem(BUDGET_KEY)) || 0;
+
+function kartlariGuncelle(liste) {
+  const butce = okuButce();
+  const toplamHarcama = liste.reduce((top, x) => top + Number(x.tutar ?? x.amount ?? 0), 0);
+  const kalan = butce - toplamHarcama;
+
+  if (totalBudgetEl) totalBudgetEl.textContent = butce + ' TL';
+  if (totalExpenseEl) totalExpenseEl.textContent = toplamHarcama + ' TL';
+  if (remainingEl) remainingEl.textContent = kalan + ' TL';
+  if (countEl) countEl.textContent = liste.length + ' kayıt';
 }
 
-// Arama + Kategori filtreleme fonksiyonu
-function applyFilters() {
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-    const items = expenseList.querySelectorAll('.expense-item');
-    let visibleCount = 0;
+function listeyiCiz() {
+  const tumListe = okuHarcama();
+  kartlariGuncelle(tumListe);
 
-    items.forEach(function(item) {
-        const itemCategory = item.dataset.category || '';
-        const itemName = (item.dataset.name || '').toLowerCase();
+  if (!listEl) return;
 
-        const matchesCategory = (seciliKategori === 'Tümü') || (itemCategory === seciliKategori);
-        const matchesSearch = (query === '') ||
-            itemName.includes(query) ||
-            itemCategory.toLowerCase().includes(query);
+  const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+  const filtrelenmis = tumListe.filter((x) => {
+    const ad = String(x.ad ?? x.name ?? '');
+    const kat = String(x.kategori ?? x.category ?? 'Genel');
+    const kategoriUygun = aktifKategori === 'Tümü' || kat.toLowerCase() === aktifKategori.toLowerCase();
+    const aramaUygun = !q || ad.toLowerCase().includes(q) || kat.toLowerCase().includes(q);
+    return kategoriUygun && aramaUygun;
+  });
 
-        if (matchesCategory && matchesSearch) {
-            item.style.display = 'flex';
-            visibleCount++;
-        } else {
-            item.style.display = 'none';
-        }
-    });
+  if (filtrelenmis.length === 0) {
+    listEl.innerHTML = '<li class="expense-item"><span>Kayıt bulunamadı.</span></li>';
+    return;
+  }
 
-    if (visibleCountDisplay) {
-        visibleCountDisplay.textContent = visibleCount + ' kayıt';
-    }
-
-    const existingEmpty = expenseList.querySelector('.empty-state');
-    if (existingEmpty) {
-        existingEmpty.remove();
-    }
-
-    if (items.length > 0 && visibleCount === 0) {
-        const emptyLi = document.createElement('li');
-        emptyLi.className = 'empty-state';
-        emptyLi.textContent = 'Bu filtreye uygun harcama bulunamadı.';
-        expenseList.appendChild(emptyLi);
-    }
+  listEl.innerHTML = filtrelenmis
+    .slice()
+    .reverse()
+    .map((x) => {
+      const ad = x.ad ?? x.name ?? 'Kayıt';
+      const kat = x.kategori ?? x.category ?? 'Genel';
+      const tutar = Number(x.tutar ?? x.amount ?? 0);
+      return `<li class="expense-item"><span>${ad} <small>(${kat})</small></span><strong>${tutar} TL</strong></li>`;
+    })
+    .join('');
 }
 
-// 2. Bütçe kaydetme butonu
-setBudgetBtn.addEventListener('click', function() {
-    const budgetValue = Number(initialBudgetInput.value.trim());
+if (setBudgetBtn && budgetInput) {
+  setBudgetBtn.addEventListener('click', () => {
+    const val = Number(String(budgetInput.value).trim());
+    if (Number.isNaN(val) || val <= 0) {
+      alert('Geçerli bir bütçe gir!');
+      return;
+    }
+    localStorage.setItem(BUDGET_KEY, String(val));
+    budgetInput.value = '';
+    listeyiCiz();
+  });
+}
 
-    if (isNaN(budgetValue) || budgetValue <= 0) {
-        alert('Lütfen geçerli bir başlangıç bütçesi giriniz!');
-        return;
+if (addBtn && nameInput && amountInput) {
+  addBtn.addEventListener('click', () => {
+    const ad = nameInput.value.trim();
+    const tutar = Number(String(amountInput.value).trim());
+    const kategori = categorySelect && categorySelect.value ? categorySelect.value : 'Genel';
+
+    if (!ad || Number.isNaN(tutar) || tutar <= 0) {
+      alert('Harcama adı ve geçerli bir tutar gir!');
+      return;
     }
 
-    toplamButce = budgetValue;
-    budgetAmountDisplay.textContent = toplamButce + ' TL';
-
-    const kalanPara = toplamButce - toplamHarcama;
-    remainingAmountDisplay.textContent = kalanPara + ' TL';
-
-    alert('Başlangıç bütçeniz kaydedildi: ' + toplamButce + ' TL');
-    initialBudgetInput.value = '';
-});
-
-// 3. Harcama ekle butonu
-addButton.addEventListener('click', function() {
-    const name = expenseNameInput.value.trim();
-    const category = expenseCategorySelect ? expenseCategorySelect.value : 'Online alışveriş';
-    const amountStr = expenseAmountInput.value.trim();
-
-    if (name === '' || amountStr === '') {
-        alert('Lütfen harcama adını ve tutarını eksiksiz gir!');
-        return;
-    }
-
-    const amount = Number(amountStr);
-
-    if (isNaN(amount) || amount <= 0) {
-        alert('Lütfen geçerli bir tutar giriniz!');
-        return;
-    }
-
-    if (toplamButce === 0) {
-        alert('Önce üst kısımdan toplam bütçeni belirleyip "Kaydet" butonuna basmalısın kanka!');
-        return;
-    }
-
-    const mevcutKalan = toplamButce - toplamHarcama;
-    if (amount > mevcutKalan) {
-        alert('Dikkat! Cebindeki kalan paradan daha büyük bir harcama girdin!');
-    }
-
-    toplamHarcama = toplamHarcama + amount;
-    totalAmountDisplay.textContent = toplamHarcama + ' TL';
-
-    const yeniKalan = toplamButce - toplamHarcama;
-    remainingAmountDisplay.textContent = yeniKalan + ' TL';
-
-    const li = document.createElement('li');
-    li.className = 'expense-item';
-    li.dataset.category = category;
-    li.dataset.name = name;
-
-    const badgeClass = getCategoryBadgeClass(category);
-
-    li.innerHTML = `
-        <div class="expense-info">
-            <span class="expense-name">${name}</span>
-            <span class="category-tag ${badgeClass}">${category}</span>
-        </div>
-        <strong class="expense-amount">${amount} TL</strong>
-    `;
-
-    expenseList.appendChild(li);
-    applyFilters();
-
-    expenseNameInput.value = '';
-    expenseAmountInput.value = '';
-    expenseNameInput.focus();
-});
-
-// 4. Kategori butonlarına tıklama olayı
-filterButtons.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-        filterButtons.forEach(function(b) {
-            b.classList.remove('active');
-        });
-        btn.classList.add('active');
-        seciliKategori = btn.dataset.category || 'Tümü';
-        applyFilters();
+    const liste = okuHarcama();
+    liste.push({
+      id: Date.now(),
+      ad,
+      kategori,
+      tutar,
+      tarih: new Date().toISOString().split('T')[0],
+      odeme: 'Nakit',
+      not: 'Ana siteden eklendi'
     });
+
+    yazHarcama(liste);
+    nameInput.value = '';
+    amountInput.value = '';
+    nameInput.focus();
+    listeyiCiz();
+  });
+}
+
+document.querySelectorAll('button').forEach((btn) => {
+  const metin = btn.textContent.trim();
+  const bilinenKategoriler = [
+    'Tümü',
+    'Online alışveriş',
+    'Giyim',
+    'Kozmetik',
+    'Yemek',
+    'Teknolojik',
+    'Faturalar',
+    'Genel'
+  ];
+  if (bilinenKategoriler.includes(metin)) {
+    btn.addEventListener('click', () => {
+      aktifKategori = metin;
+      listeyiCiz();
+    });
+  }
 });
 
-// 5. Arama kutusuna yazıldıkça anlık filtrele
 if (searchInput) {
-    searchInput.addEventListener('input', applyFilters);
+  searchInput.addEventListener('input', listeyiCiz);
 }
+
+window.addEventListener('storage', listeyiCiz);
+document.addEventListener('DOMContentLoaded', listeyiCiz);
+listeyiCiz();
